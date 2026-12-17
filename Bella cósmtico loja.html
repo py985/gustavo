@@ -1,0 +1,1773 @@
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio de estudante de Ciência da Computação - Gopi Chakradhar">
+<title> LOJA BELLA COSMETICOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ik.imagekit.io">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ 
+<style>
+:root {
+  --yellow: #FFD000;
+  --yellow-soft: #FFE566;
+  --clover: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g transform="translate(-0.353 -0.765) scale(1.0294)"><path d="M12 11.5C12 11.5 7.2 8.6 7.2 5.2C7.2 3.4 8.6 2.2 10.1 2.2C11 2.2 11.7 2.7 12 3.4C12.3 2.7 13 2.2 13.9 2.2C15.4 2.2 16.8 3.4 16.8 5.2C16.8 8.6 12 11.5 12 11.5Z"/><path transform="rotate(120 12 12)" d="M12 11.5C12 11.5 7.2 8.6 7.2 5.2C7.2 3.4 8.6 2.2 10.1 2.2C11 2.2 11.7 2.7 12 3.4C12.3 2.7 13 2.2 13.9 2.2C15.4 2.2 16.8 3.4 16.8 5.2C16.8 8.6 12 11.5 12 11.5Z"/><path transform="rotate(240 12 12)" d="M12 11.5C12 11.5 7.2 8.6 7.2 5.2C7.2 3.4 8.6 2.2 10.1 2.2C11 2.2 11.7 2.7 12 3.4C12.3 2.7 13 2.2 13.9 2.2C15.4 2.2 16.8 3.4 16.8 5.2C16.8 8.6 12 11.5 12 11.5Z"/><path d="M11.2 12C11.2 16 10.8 19 9.4 22.2L11.1 22.6C12.9 19.4 13.1 16 12.8 12Z"/></g></svg>');
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #000 0%, #080105 50%, #000 100%);
+  color: #cdbcc3;
+}
+ 
+/* Botão flutuante do Instagram */
+#insta-btn {
+  position: fixed; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: 20px; z-index: 9999;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 28px; text-decoration: none;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+#insta-btn:hover { transform: scale(1.1); box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+ 
+/* Section 1: Hero hover reveal */
+.section-1 {
+  width: 100%; height: 100vh; position: relative; overflow: hidden;
+  background: #000;
+}
+.image-frame { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.image-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.image-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.image-bottom { z-index: 1; }
+.image-top {
+  z-index: 2;
+  -webkit-mask-image: var(--mask-image); mask-image: var(--mask-image);
+  -webkit-mask-size: 280px 280px; mask-size: 280px 280px;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: var(--mask-x, -600px) var(--mask-y, -600px);
+  mask-position: var(--mask-x, -600px) var(--mask-y, -600px);
+}
+.blob {
+  position: absolute; height: 280px; width: 280px; pointer-events: none; z-index: 5;
+  transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s ease;
+  -webkit-mask-image: var(--clover); mask-image: var(--clover);
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.blob.active { opacity: 1; }
+.hero-label-top {
+  position: absolute; top: clamp(30px, 5vh, 60px); left: clamp(30px, 5vw, 80px); z-index: 20;
+  font-family: 'Space Grotesk', sans-serif; font-size: clamp(0.65rem, 0.85vw, 0.75rem);
+  font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+  color: rgba(255,255,255,0.75); pointer-events: none; mix-blend-mode: difference;
+  opacity: 0; animation: fadeIn 1s ease-out 0.5s forwards;
+}
+.hero-name {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 20;
+  font-family: 'Oswald', sans-serif; font-size: clamp(1.9rem, 8vw, 7rem); font-weight: 700;
+  letter-spacing: 0.15em; text-transform: uppercase; text-align: center; white-space: nowrap;
+  pointer-events: none;
+  background: linear-gradient(110deg, #E6A800 0%, #FFE566 25%, #FFD000 50%, #FFE566 75%, #E6A800 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 30px rgba(255,208,0,0.45));
+  opacity: 0; animation: fadeIn 1.2s ease-out 1s forwards, shimmer 5s linear 2.2s infinite;
+}
+.hero-keywords-bottom {
+  position: absolute; bottom: clamp(40px, 6vh, 80px); right: clamp(30px, 5vw, 80px); z-index: 20;
+  display: flex; align-items: center; gap: clamp(15px, 2vw, 30px); pointer-events: none;
+  opacity: 0; animation: fadeIn 1s ease-out 0.8s forwards;
+}
+@keyframes fadeIn { to { opacity: 1; } }
+.keyword {
+  font-family: 'Space Grotesk', sans-serif; font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+  font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85); text-shadow: 0 2px 20px rgba(0,0,0,0.4); position: relative;
+}
+.keyword::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+  background: linear-gradient(90deg, #FFD000, transparent); transition: width 0.6s ease;
+}
+.hero-keywords-bottom:hover .keyword::after { width: 100%; }
+.keyword-divider {
+  font-family: 'Space Grotesk', sans-serif; font-size: clamp(0.65rem, 1vw, 0.85rem);
+  font-weight: 300; color: var(--yellow); opacity: 0.8;
+}
+ 
+/* Section 2: About */
+.section-2 {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 80px 40px; background: radial-gradient(ellipse at 20% 20%, #1f0412 0%, #050103 45%, #000 100%);
+}
+.about-container {
+  max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.about-image {
+  width: 100%; height: 600px; border-radius: 60% 40% 50% 70% / 55% 65% 35% 45%;
+  overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); position: relative;
+  animation: blobMorph 8s ease-in-out infinite;
+}
+.about-image::after {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3) 45%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0.3) 55%, transparent);
+  animation: shine 3s ease-in-out infinite; pointer-events: none;
+}
+.about-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-content { padding: 20px; }
+.about-content h2 {
+  font-size: 3rem; font-weight: 700; margin: 0 0 30px; line-height: 1.2; color: #fff;
+}
+.about-content h2 .amor { color: var(--yellow); text-shadow: 0 0 20px rgba(255,208,0,0.4); }
+.about-content p { font-size: 1.125rem; line-height: 1.8; color: #cdbcc3; margin: 0 0 20px; }
+.cta-button {
+  display: inline-block; margin-top: 20px; padding: 16px 40px;
+  background: var(--yellow); color: #111;
+  text-decoration: none; border-radius: 50px; font-weight: 600; font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255,208,0,0.3), 0 0 30px rgba(255,208,0,0.15);
+}
+.cta-button:hover {
+  transform: translateY(-2px); background: var(--yellow-soft);
+  box-shadow: 0 6px 25px rgba(255,208,0,0.5), 0 0 40px rgba(255,208,0,0.3);
+}
+@keyframes shine {
+  0% { transform: translateX(-100%) translateY(-100%) rotate(30deg); }
+  100% { transform: translateX(100%) translateY(100%) rotate(30deg); }
+}
+@keyframes blobMorph {
+  0%, 100% { border-radius: 60% 40% 50% 70% / 55% 65% 35% 45%; }
+  25% { border-radius: 45% 55% 60% 40% / 65% 35% 55% 45%; }
+  50% { border-radius: 55% 45% 40% 60% / 45% 55% 65% 35%; }
+  75% { border-radius: 40% 60% 55% 45% / 35% 45% 55% 65%; }
+}
+ 
+/* Section 3: Gallery */
+.section-3 {
+  min-height: 100vh; background: linear-gradient(135deg, #000 0%, #0d0d0d 50%, #000 100%);
+  padding: 75px 0; position: relative;
+}
+.section-3 .container { margin: 0 auto; width: 1140px; max-width: 90%; }
+.section-3 h1 {
+  position: relative; margin-bottom: 45px; font-family: 'Oswald', sans-serif; font-size: 44px;
+  text-transform: uppercase; color: var(--yellow); text-shadow: 0 0 15px rgba(255,208,0,0.35);
+}
+.gallery-wrap { display: flex; flex-direction: row; width: 100%; height: 70vh; }
+.item {
+  flex: 1; height: 100%; background-position: center; background-size: cover;
+  background-repeat: no-repeat; transition: flex 0.8s ease; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.item:hover { flex: 7; }
+.item-content {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 30px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
+  transform: translateY(100%); opacity: 0;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+.item:hover .item-content { transform: translateY(0); opacity: 1; }
+.item.active { flex: 7; }
+.item.active .item-content { transform: translateY(0); opacity: 1; }
+.item-title {
+  font-family: 'Oswald', sans-serif; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 700;
+  color: var(--yellow); margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.05em;
+  text-shadow: 0 0 12px rgba(133,16,47,0.5);
+}
+.item-description {
+  font-family: 'Space Grotesk', sans-serif; font-size: clamp(0.9rem, 1.1vw, 1rem);
+  color: #cdbcc3; margin: 0; line-height: 1.4;
+}
+.item-1 { background-image: url('https://ik.imagekit.io/gopichakradhar/assets/3green.png'); }
+.item-2 { background-image: url('https://ik.imagekit.io/gopichakradhar/assets/2blue.png'); }
+.item-3 { background-image: url('https://ik.imagekit.io/gopichakradhar/assets/4gold.png'); }
+.item-4 { background-image: url('https://ik.imagekit.io/gopichakradhar/assets/5otange.png'); }
+.item-5 { background-image: url('https://ik.imagekit.io/gopichakradhar/assets/1red.png'); }
+ 
+/* Section 4: Globe */
+.section-4 {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 80px 40px; background: radial-gradient(ellipse at 80% 30%, #1f0412 0%, #050103 45%, #000 100%);
+}
+.location-container {
+  max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 60px; align-items: center;
+}
+.globe-section { width: 100%; display: flex; justify-content: center; align-items: center; }
+.page { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; position: relative; }
+.title {
+  position: absolute; bottom: 20px; left: 0; width: 100%; text-align: center;
+  font-family: sans-serif; color: var(--yellow); font-size: 14px; text-transform: uppercase; letter-spacing: 1px;
+}
+.globe-wrapper { position: relative; width: 100%; max-width: 500px; aspect-ratio: 1; }
+#globe-3d, #globe-2d-overlay, #globe-popup-overlay, .globe-popup { display: block; position: absolute; }
+#globe-3d { width: 100%; height: 100%; }
+#globe-2d-overlay, #globe-popup-overlay { pointer-events: none; top: 0; left: 0; width: 100%; height: 100%; }
+.globe-popup {
+  top: 0; left: 0; background: linear-gradient(135deg, #1f0412 0%, #2b0617 100%); opacity: 0;
+  color: #f3e6ec; font-family: sans-serif; padding: 8px 14px; font-size: 13px; border-radius: 5px;
+  border: 1px solid rgba(255,208,0,0.6); filter: drop-shadow(0 2px 8px rgba(255,208,0,0.3));
+  white-space: nowrap;
+}
+.location-content { padding: 20px; }
+.location-content h2 {
+  font-size: 3rem; font-weight: 700; margin: 0 0 30px; line-height: 1.2;
+  background: linear-gradient(135deg, #fff 0%, #FFD000 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 20px rgba(255,208,0,0.25));
+}
+.location-content p { font-size: 1.125rem; line-height: 1.8; color: #f3e6ec; margin: 0 0 20px; }
+ 
+/* Section 5: Hearts footer */
+.section-5 {
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #000 0%, #0d0d0d 50%, #000 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.hearts-background { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.heart {
+  position: absolute; width: 34px; height: 34px; background: #5e0b27;
+  -webkit-mask: var(--clover) center / contain no-repeat; mask: var(--clover) center / contain no-repeat;
+  opacity: 0; animation: floatHeart 15s infinite ease-in-out;
+}
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 12s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 2s; animation-duration: 15s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 4s; animation-duration: 18s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 1s; animation-duration: 14s; }
+.heart:nth-child(5) { left: 85%; animation-delay: 3s; animation-duration: 16s; }
+.heart:nth-child(6) { left: 20%; animation-delay: 5s; animation-duration: 13s; }
+@keyframes floatHeart {
+  0% { bottom: -50px; opacity: 0; transform: rotate(-20deg) scale(0.5); }
+  20% { opacity: 0.8; transform: rotate(0deg) scale(1); }
+  80% { opacity: 0.8; }
+  100% { bottom: 110%; opacity: 0; transform: rotate(25deg) scale(0.5); }
+}
+.contact-container { max-width: 1200px; width: 100%; position: relative; z-index: 2; }
+.romantic-footer { text-align: center; padding-top: 60px; }
+.footer-divider {
+  width: 200px; height: 2px; background: linear-gradient(90deg, transparent, #FFD000, transparent);
+  margin: 0 auto 40px; opacity: 0.9;
+}
+ 
+/* Section 6: Infinite gallery */
+.section-6 { min-height: 100vh; position: relative; overflow: hidden; background: linear-gradient(135deg, #0d0d0d 0%, #000 100%); }
+.wrapper-images {
+  display: flex; flex-direction: column; height: 150vh; justify-content: center;
+  left: 50%; position: absolute; top: 50%; opacity: 0.9;
+  transform: translate3d(-50%, -50%, 0) perspective(800px) rotateY(-10deg) rotate(10deg);
+}
+.images-line { animation: runner 15s linear infinite; display: flex; transform: translateX(23%); }
+.images-line:hover { animation-play-state: paused; }
+.images-line .line {
+  background-position: 50% 50%; background-size: cover; flex: none; height: 20vh;
+  margin: clamp(15px, 3vw, 30px); width: 20vh; position: relative;
+  transition: ease-in-out all 0.3s; border-radius: 12px; overflow: hidden;
+}
+.images-line .line .img {
+  position: absolute; z-index: 2; width: 100%; height: 100%; top: 0; left: 0;
+  background-position: 50% 50%; background-size: cover; transition: ease-in-out all 0.3s; border-radius: 12px;
+}
+.images-line .line:hover .img { cursor: pointer; transform: scale(1.1) translateZ(0); }
+.images-line .line:hover::after { filter: blur(35px) opacity(0.9); }
+.images-line .line::after {
+  content: ""; background: inherit; display: block; width: 100%; height: 100%;
+  border-radius: 50%; top: 3vh; position: absolute; background-size: cover; z-index: -1;
+  transition: ease-in-out all 0.3s; filter: blur(25px) opacity(0.8);
+  box-shadow: 0 0 40px rgba(163,21,63,0.4);
+}
+@keyframes runner { to { transform: translateX(-10.4%); } }
+ 
+/* Section 7: Love Yourself */
+.section-7 {
+  min-height: 100vh; position: relative; overflow: hidden;
+  background: #310404 url(https://i.ytimg.com/vi/wOvQAhzWCrM/maxresdefault.jpg) no-repeat center center fixed;
+  background-size: cover; display: flex; align-items: center; justify-content: center;
+}
+.love-hero-container { position: relative; width: 100%; height: 100vh; display: flex; align-items: center; justify-content: center; }
+.love-title {
+  font-family: 'Oswald', sans-serif; font-size: clamp(4rem, 12vw, 10rem); font-weight: 700;
+  color: #ffeef5; text-align: center; position: relative; z-index: 10; letter-spacing: 0.05em; line-height: 1;
+  text-shadow: 0 0 80px rgba(224,48,106,0.6), 0 0 40px rgba(163,21,63,0.8), 2px 2px 60px rgba(139,0,42,0.5);
+  animation: titleGlow 3s ease-in-out infinite alternate; pointer-events: none;
+}
+@keyframes titleGlow {
+  0% { text-shadow: 0 0 80px rgba(224,48,106,0.6), 0 0 40px rgba(163,21,63,0.8), 2px 2px 60px rgba(139,0,42,0.5); }
+  100% { text-shadow: 0 0 120px rgba(232,90,133,0.8), 0 0 60px rgba(224,48,106,0.9), 2px 2px 80px rgba(163,21,63,0.7); }
+}
+.love-hero-images { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+.love-hero-image {
+  position: fixed; opacity: 0; width: 100px; height: 100px;
+  background: linear-gradient(135deg, #a3153f 0%, #85102f 100%);
+  -webkit-mask-image: var(--clover); mask-image: var(--clover);
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+  filter: drop-shadow(0 5px 20px rgba(224,48,106,0.6)) drop-shadow(0 0 15px rgba(163,21,63,0.8));
+}
+ 
+/* Section 8: Meet my favs */
+.section-8 {
+  font-family: 'Space Grotesk', sans-serif; font-weight: 300;
+  padding: clamp(3rem, 10vh, 6rem) 5%; text-align: center; width: 100%;
+  background: radial-gradient(ellipse at 50% 0%, #150309 0%, #000 65%);
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+}
+.section-8 span, .section-8 p, .section-8 h2, .section-8 h3 { letter-spacing: 0.035rem; }
+.section-8 p {
+  line-height: 1.6; color: #cdbcc3; max-width: 50rem; margin: 0 auto;
+  font-size: clamp(0.9rem, 0.825rem + 0.3vw, 1.2rem);
+}
+.section-8 .bg-watermark {
+  color: #120709; font-size: clamp(6rem, 1.3333rem + 14.9333vw, 20rem); font-weight: 800;
+  position: absolute; z-index: 0; left: 50%; transform: translateX(-50%) translateY(-15%);
+  user-select: none; letter-spacing: 0.5rem; pointer-events: none;
+}
+.section-8 > span:first-child {
+  text-transform: uppercase; display: block; font-size: 1.2rem; color: var(--yellow); letter-spacing: 0.3em;
+}
+.section-8 h2 {
+  font-family: 'Oswald', sans-serif; font-size: clamp(3.5rem, 3rem + 1.6vw, 5rem);
+  margin-top: -0.625rem; color: #eadde2; text-shadow: 0 0 25px rgba(133,16,47,0.4);
+  position: relative; z-index: 1;
+}
+.section-8 .cards {
+  margin-top: 3rem; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.5rem; position: relative; z-index: 1;
+}
+@media screen and (min-width: 51rem) { .section-8 .cards { gap: 0; padding-bottom: 2.5rem; } }
+.section-8 .card { position: relative; cursor: pointer; overflow: hidden; }
+.section-8 .card h3, .section-8 .card p { text-transform: capitalize; }
+.section-8 .card h3 {
+  font-size: clamp(1rem, 0.9167rem + 0.2667vw, 1.25rem); font-weight: 500;
+  color: var(--yellow); text-shadow: 0 0 10px rgba(255,208,0,0.3);
+}
+.section-8 .card p {
+  font-size: clamp(0.85rem, 0.75rem + 0.32vw, 1.15rem); letter-spacing: 0.12rem;
+  font-weight: 300; max-width: 100%; color: #cdbcc3;
+}
+.section-8 .card::before {
+  position: absolute; content: ''; width: 5rem; height: 6.25rem; z-index: 0;
+  transition: 0.3s ease-in-out; background: linear-gradient(to left, #FFE566, #FFD000);
+  top: -0.375rem; left: -0.375rem;
+}
+.section-8 .card::after {
+  position: absolute; inset: 0; content: ''; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(31,4,18,0.2), rgba(8,5,7,0.9));
+}
+.section-8 .card img {
+  width: 100%; height: clamp(320px, 50vw, 450px); display: block; object-fit: cover;
+  object-position: center; filter: grayscale(100%); transition: 0.5s ease;
+}
+.section-8 .card-content {
+  position: absolute; bottom: 0; z-index: 99; left: 0; color: #eadde2; width: 100%;
+  padding: clamp(1rem, 3vw, 1.875rem) 1.25rem; text-align: center;
+}
+.section-8 .card-content ul {
+  display: flex; align-items: center; justify-content: center; gap: 0.625rem;
+  margin-top: 1.25rem; list-style-type: none;
+}
+.section-8 .card-content ul li a { text-decoration: none; }
+.section-8 .card-content ul i {
+  color: #eadde2; font-size: clamp(0.9rem, 0.825rem + 0.3vw, 1.2rem); transition: color 0.3s ease;
+}
+.section-8 .card-content ul i:hover { color: var(--yellow); text-shadow: 0 0 10px rgba(255,208,0,0.6); }
+.section-8 .card:hover img { filter: grayscale(0%); }
+.section-8 .card:hover::before { transform: scale(1.03); }
+@media screen and (min-width: 768px) { .section-8 .card:nth-child(2) { transform: translateY(15%); } }
+.section-8 .card:nth-child(2)::before { bottom: -0.375rem; left: -0.375rem; top: auto; }
+ 
+/* Loja virtual (vitrine) */
+.store {
+  position: fixed; inset: 0; z-index: 9000; background: #000; overflow-y: auto;
+  visibility: hidden; opacity: 0; transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.store.open { visibility: visible; opacity: 1; transition: opacity 0.4s ease; }
+.store-header {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 16px;
+  padding: 18px clamp(16px, 4vw, 48px); background: rgba(0,0,0,0.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,208,0,0.25);
+}
+.store-back {
+  background: none; border: 1px solid var(--yellow); color: var(--yellow); padding: 10px 20px;
+  border-radius: 50px; cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: all 0.3s ease;
+}
+.store-back:hover { background: var(--yellow); color: #111; }
+.store-title {
+  flex: 1; text-align: center; font-family: 'Oswald', sans-serif; letter-spacing: 0.15em;
+  color: var(--yellow); font-size: clamp(1.1rem, 3vw, 1.8rem);
+}
+.store-spacer { width: 110px; }
+.store-intro { text-align: center; padding: 50px 20px 36px; }
+.store-intro h3 { font-family: 'Oswald', sans-serif; font-size: clamp(2rem, 5vw, 3rem); color: #fff; letter-spacing: 0.05em; }
+.store-intro p { margin-top: 10px; color: #cdbcc3; font-size: 1.1rem; }
+.store-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 28px;
+  max-width: 1300px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 80px;
+}
+.product {
+  background: linear-gradient(160deg, #1f0412, #0a0207); border-radius: 18px; overflow: hidden;
+  border: 1px solid rgba(224,48,106,0.15); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.product:hover { transform: translateY(-6px); border-color: var(--yellow); box-shadow: 0 12px 30px rgba(255,208,0,0.15); }
+.p-img {
+  aspect-ratio: 4 / 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: radial-gradient(circle at 30% 20%, #2b0617, #0d0d0d); color: rgba(255,208,0,0.55); font-size: 0.85rem;
+}
+.p-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-heart { font-size: 2.6rem; }
+.p-info { padding: 16px 18px 20px; }
+.p-info h4 { color: #fff; font-size: 1.05rem; font-weight: 500; margin-bottom: 8px; }
+.p-price { font-family: 'Oswald', sans-serif; color: var(--yellow); font-size: 1.5rem; }
+ 
+/* Transição de tela cheia */
+.transition {
+  position: fixed; inset: 0; z-index: 10000; pointer-events: none; visibility: hidden; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.tp { position: absolute; inset: 0; }
+.tp1 { background: #1f0412; }
+.tp2 { background: #000; }
+.tp3 { background: var(--yellow); }
+.t-logo {
+  position: relative; font-family: 'Oswald', sans-serif; font-weight: 700; color: #111; text-align: center;
+  font-size: clamp(1.8rem, 7vw, 5rem); letter-spacing: 0.15em; opacity: 0;
+}
+ 
+/* Responsivo */
+@media (max-width: 968px) {
+  .about-container, .location-container { grid-template-columns: 1fr; gap: 40px; }
+  .about-image { height: 400px; }
+  .about-content h2, .location-content h2 { font-size: 2.5rem; }
+}
+@media (max-width: 768px) {
+  .wrapper-images { transform: translate3d(-50%, -50%, 0) perspective(600px) rotateY(-5deg) rotate(5deg); }
+  .images-line .line { height: 15vh; width: 15vh; margin: clamp(10px, 2vw, 20px); }
+  .love-title { font-size: clamp(3rem, 10vw, 6rem); }
+  .love-hero-image { width: 80px; height: 80px; }
+}
+/* Loja: abas, telas e chat */
+.store-nav { display: flex; gap: 8px; }
+.store-tab {
+  display: flex; align-items: center; gap: 8px; background: none; border: 1px solid rgba(255,208,0,0.3);
+  color: #eee; padding: 9px 16px; border-radius: 50px; cursor: pointer; font-size: 0.9rem; font-weight: 500;
+  transition: all 0.3s ease; white-space: nowrap;
+}
+.store-tab i { color: var(--yellow); transition: color 0.3s; }
+.store-tab:hover { border-color: var(--yellow); transform: translateY(-2px); }
+.store-tab.active { background: var(--yellow); color: #111; border-color: var(--yellow); }
+.store-tab.active i { color: #111; }
+.store-view { display: none; }
+.store-view.active { display: block; animation: viewIn 0.5s ease both; }
+@keyframes viewIn { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+.p-badge { position: absolute; top: 10px; right: 10px; background: var(--yellow); color: #111; font-weight: 700; font-size: 0.8rem; padding: 4px 10px; border-radius: 50px; }
+.p-prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.p-old { color: #8a7a80; text-decoration: line-through; font-size: 0.9rem; }
+.store-empty { grid-column: 1 / -1; text-align: center; color: #c999a8; padding: 40px 0; }
+ 
+.chat-wrap { max-width: 760px; margin: 30px auto 100px; padding: 0 clamp(12px, 4vw, 24px); }
+.chat { background: linear-gradient(160deg, #150309, #050505); border: 1px solid rgba(255,208,0,0.25); border-radius: 20px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+.chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: rgba(255,208,0,0.08); border-bottom: 1px solid rgba(255,208,0,0.2); color: #fff; }
+.chat-head i { color: var(--yellow); font-size: 1.6rem; }
+.chat-head small { display: block; color: #cdbcc3; }
+.chat-dot { margin-left: auto; width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; animation: dotPulse 1.8s ease-in-out infinite; }
+@keyframes dotPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0.6); } 50% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } }
+.chat-log { height: min(55vh, 480px); overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+.msg { max-width: 82%; padding: 10px 14px; border-radius: 16px; line-height: 1.5; font-size: 0.95rem; white-space: pre-line; overflow-wrap: anywhere; animation: msgIn 0.35s ease both; }
+.msg.bot { align-self: flex-start; background: #1f0412; color: #f3e6ec; border-bottom-left-radius: 4px; }
+.msg.user { align-self: flex-end; background: var(--yellow); color: #111; border-bottom-right-radius: 4px; font-weight: 500; }
+.msg a { color: var(--yellow); }
+@keyframes msgIn { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+.typing span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--yellow); animation: typingDot 1.2s ease-in-out infinite; }
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes typingDot { 0%, 60%, 100% { opacity: 0.3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-5px); } }
+.chat-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 12px; }
+.chat-quick button { background: none; border: 1px solid rgba(255,208,0,0.5); color: var(--yellow); padding: 7px 14px; border-radius: 50px; cursor: pointer; font-size: 0.85rem; transition: all 0.25s; }
+.chat-quick button:hover { background: var(--yellow); color: #111; }
+.chat-form { display: flex; gap: 10px; padding: 14px 18px; border-top: 1px solid rgba(255,208,0,0.2); background: #000; }
+.chat-form input { flex: 1; min-width: 0; background: #120309; border: 1px solid rgba(255,208,0,0.25); color: #fff; border-radius: 50px; padding: 12px 18px; font-size: 1rem; outline: none; transition: border-color 0.25s; }
+.chat-form input:focus { border-color: var(--yellow); }
+.chat-form button { width: 46px; height: 46px; flex: none; border-radius: 50%; border: none; background: var(--yellow); color: #111; cursor: pointer; font-size: 1.05rem; transition: transform 0.2s; }
+.chat-form button:hover { transform: scale(1.08); }
+@media (max-width: 900px) {
+  .store-header { flex-wrap: wrap; row-gap: 12px; }
+  .store-nav { order: 3; width: 100%; justify-content: center; }
+}
+@media (max-width: 480px) { .store-tab { padding: 8px 12px; font-size: 0.78rem; gap: 6px; } .msg { max-width: 90%; } }
+ 
+/* Trevo de 3 folhas (ícone no lugar do coração) */
+.clover {
+  display: inline-block; width: 1em; height: 1em; margin: 0 0.12em; background: currentColor; vertical-align: -0.12em;
+  -webkit-mask: var(--clover) center / contain no-repeat; mask: var(--clover) center / contain no-repeat;
+}
+ 
+/* ===== ANIMAÇÕES E DETALHES ===== */
+html { scroll-behavior: smooth; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+ 
+/* Aparecer ao rolar */
+.reveal { opacity: 0; translate: 0 40px; transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.in { opacity: 1; translate: 0 0; }
+ 
+/* Linha amarela que "desenha" embaixo dos títulos */
+.about-content h2::after, .location-content h2::after, .section-3 h1::after {
+  content: ''; display: block; width: 0; height: 3px; margin-top: 14px;
+  background: linear-gradient(90deg, var(--yellow), transparent); transition: width 1s ease 0.5s;
+}
+.about-content h2.in::after, .location-content h2.in::after, .section-3 h1.in::after { width: 90px; }
+ 
+/* Faixas em movimento */
+.marquee { background: #000; border-top: 1px solid rgba(255,208,0,0.35); border-bottom: 1px solid rgba(255,208,0,0.35); overflow: hidden; white-space: nowrap; padding: 16px 0; }
+.marquee-track { display: inline-flex; animation: marquee 30s linear infinite; }
+.marquee-track span { font-family: 'Oswald', sans-serif; font-size: clamp(1rem, 2.2vw, 1.5rem); letter-spacing: 0.3em; color: var(--yellow); padding-right: 0.3em; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee.alt { background: var(--yellow); border-color: #000; }
+.marquee.alt .marquee-track { animation-direction: reverse; }
+.marquee.alt .marquee-track span { color: #111; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+ 
+/* Linha dourada no topo de seções pretas */
+.section-3::before, .section-6::before, .section-8::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; z-index: 3;
+  background: linear-gradient(90deg, transparent, var(--yellow), transparent); opacity: 0.6;
+}
+ 
+/* Indicador de rolagem no hero */
+.scroll-hint {
+  position: absolute; bottom: clamp(40px, 6vh, 80px); left: clamp(30px, 5vw, 80px); z-index: 20;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+  font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; letter-spacing: 0.3em; color: var(--yellow);
+  opacity: 0; animation: fadeIn 1s ease-out 1.6s forwards;
+}
+.scroll-hint i { animation: hintBounce 1.6s ease-in-out infinite; }
+@keyframes hintBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+ 
+/* Botão "My Story": brilho e pulso */
+.cta-button { position: relative; overflow: hidden; animation: ctaPulse 2.6s ease-in-out infinite; }
+.cta-button:hover { animation: none; }
+.cta-button::after {
+  content: ''; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent); transform: skewX(-20deg);
+}
+.cta-button:hover::after { animation: btnShine 0.8s ease; }
+@keyframes btnShine { to { left: 130%; } }
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 4px 15px rgba(255,208,0,0.3), 0 0 30px rgba(255,208,0,0.15); }
+  50% { box-shadow: 0 4px 20px rgba(255,208,0,0.5), 0 0 45px rgba(255,208,0,0.35); }
+}
+ 
+/* Botão do Instagram: anel pulsando */
+#insta-btn::after {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #d6249f;
+  animation: ring 2.4s ease-out infinite; pointer-events: none;
+}
+@keyframes ring { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.7); opacity: 0; } }
+ 
+/* Galeria: barra amarela no painel aberto */
+.item::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: 0; z-index: 2;
+  background: var(--yellow); transition: width 0.8s ease;
+}
+.item:hover::after, .item.active::after { width: 100%; }
+ 
+/* Cards "Fav's": zoom suave */
+.section-8 .card:hover img { transform: scale(1.06); }
+ 
+/* Corações: alguns dourados */
+.heart:nth-child(3), .heart:nth-child(3)::before, .heart:nth-child(3)::after { background: var(--yellow); }
+.love-hero-image:nth-child(4n) { background: linear-gradient(135deg, #FFE566 0%, #FFD000 100%); }
+ 
+/* Seção "Love Yourself": camada escura sobre a foto */
+.section-7::before {
+  content: ''; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.58) 50%, rgba(0,0,0,0.85) 100%);
+}
+ 
+/* Vitrine: produtos entram em sequência */
+.p-img { position: relative; overflow: hidden; }
+.p-img.ph::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,208,0,0.12) 50%, transparent 70%);
+  animation: phShine 2.8s ease-in-out infinite;
+}
+@keyframes phShine { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.store.open .product { animation: productIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--base, 1.4s) + var(--i, 0) * 0.08s); }
+@keyframes productIn { from { opacity: 0; translate: 0 30px; scale: 0.96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@media (max-width: 768px) { .scroll-hint { display: none; } }
+ 
+/* ===== RESPONSIVIDADE: desktop (>1024px), tablet (601-1024px), celular (<=600px) ===== */
+html, body { max-width: 100%; overflow-x: hidden; }
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+.section-8 { overflow: hidden; }
+ 
+/* Altura real da tela em celulares (considera a barra do navegador) */
+@supports (height: 100svh) {
+  .section-1 { height: 100svh; }
+  .section-2, .section-3, .section-4, .section-6, .section-7 { min-height: 100svh; }
+  .love-hero-container { height: 100svh; }
+}
+ 
+/* Telas grandes */
+@media (min-width: 1600px) {
+  .about-container, .location-container { max-width: 1400px; }
+  .section-3 .container { width: 1300px; }
+  .store-grid { max-width: 1500px; }
+}
+ 
+/* Telas de toque (sem hover): conteúdo sempre visível */
+@media (hover: none) {
+  .item:hover:not(.active) { flex: 1; }
+  .item:hover:not(.active) .item-content { transform: translateY(100%); opacity: 0; }
+  .section-8 .card img { filter: grayscale(0%); }
+  .section-7 { background-attachment: scroll; }
+}
+ 
+/* Tablet e abaixo */
+@media (max-width: 1024px) {
+  .section-7 { background-attachment: scroll; }
+  .section-2, .section-4 { padding: 70px 30px; }
+  .section-3 h1 { font-size: clamp(1.6rem, 5vw, 2.75rem); }
+  .section-8 .card:nth-child(2) { transform: none; }
+}
+ 
+/* Tablet retrato e celulares grandes */
+@media (max-width: 768px) {
+  .section-2, .section-4 { padding: 60px 20px; }
+  .section-3 { padding: 50px 0; }
+  .about-image { height: 360px; }
+  .about-content, .location-content { padding: 0; }
+  .about-content h2, .location-content h2 { font-size: 2.2rem; }
+  .about-content p, .location-content p { font-size: 1rem; line-height: 1.7; }
+  .hero-keywords-bottom { left: 0; right: 0; justify-content: center; flex-wrap: wrap; gap: 10px 14px; }
+  .keyword { letter-spacing: 0.18em; }
+  #insta-btn { width: 48px; height: 48px; right: 14px; font-size: 24px; }
+  .title { font-size: 12px; bottom: 6px; }
+  .section-8 .cards { gap: 1.5rem; }
+  .store-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 20px; }
+}
+ 
+/* Celular: galeria vira acordeão vertical (toque expande o painel) */
+@media (max-width: 700px) {
+  .gallery-wrap { flex-direction: column; height: 78vh; min-height: 460px; gap: 6px; }
+  .item { height: auto; }
+  .item.active { flex: 6; }
+  .item-content { padding: 16px; }
+  .item-title { font-size: 1.15rem; }
+}
+ 
+/* Celulares */
+@media (max-width: 600px) {
+  .store-spacer { display: none; }
+  .store-back { padding: 8px 14px; font-size: 0.85rem; }
+  .store-title { font-size: 1rem; letter-spacing: 0.08em; }
+  .store-intro { padding: 36px 16px 24px; }
+  .store-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .p-info { padding: 12px 12px 14px; }
+  .p-info h4 { font-size: 0.9rem; }
+  .p-price { font-size: 1.2rem; }
+  .t-logo { letter-spacing: 0.08em; }
+}
+@media (max-width: 480px) {
+  .hero-label-top { letter-spacing: 0.15em; }
+  .keyword { letter-spacing: 0.12em; font-size: 0.65rem; }
+  .about-image { height: 300px; }
+  .about-content h2, .location-content h2 { font-size: 1.9rem; }
+  .cta-button { padding: 14px 32px; }
+}
+ 
+/* Celular deitado */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-name { font-size: 2.2rem; }
+  .hero-keywords-bottom { bottom: 14px; }
+}
+ 
+</style>
+</head>
+<body>
+ 
+<!-- Botão flutuante do Instagram. TROQUE o link abaixo pelo perfil da loja, ex.: https://www.instagram.com/SEU_USUARIO/ -->
+<a href="https://www.instagram.com/" target="_blank" rel="noopener" id="insta-btn" aria-label="Instagram da Bella Cosméticos" title="Siga a Bella Cosméticos no Instagram">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+ 
+<!-- Section 1: Hero -->
+<section class="section-1">
+  <div class="image-frame">
+    <div class="image-layer image-bottom"><img src="https://ik.imagekit.io/gopichakradhar/assets/1.png" alt="Bottom Image"></div>
+    <div class="image-layer image-top"><img src="https://ik.imagekit.io/gopichakradhar/assets/2.png" alt="Top Image"></div>
+    <div class="blob"></div>
+    <div class="hero-label-top">COMPUTER SCIENCE ENGINEERING</div>
+    <div class="hero-name">BELLA COSMÉTICOS</div>
+    <div class="scroll-hint"><span>ROLE</span><i class="fa-solid fa-chevron-down"></i></div>
+    <div class="hero-keywords-bottom">
+      <span class="keyword">ALGORITHMS</span><span class="keyword-divider">×</span>
+      <span class="keyword">PASSION</span><span class="keyword-divider">×</span>
+      <span class="keyword">CREATIVITY</span>
+    </div>
+  </div>
+</section>
+ 
+<!-- Section 2: About -->
+<section class="section-2">
+  <div class="about-container">
+    <div class="about-image">
+      <img src="https://i.ibb.co/dRp9PhL/Whats-App-Image-2026-11-18-at-10-16-04-2.jpg" alt="Prateleira da Bella Cosméticos com vários produtos" loading="lazy">
+    </div>
+    <div class="about-content">
+      <h2>Seja romântico e presenteie o seu <span class="amor">AMOR</span></h2>
+      <p>Sou um sonhador devoto da Ciência da Computação, encantado pela poesia escondida no código. Cada algoritmo é um soneto, cada função um verso na grande sinfonia da criação. Meu coração bate em binário, minha alma fala em sintaxe.</p>
+      <p>Das madrugadas depurando código aos deploys ao nascer do sol, eu crio cartas de amor digitais que unem imaginação e realidade. Cada commit é uma promessa, cada merge a união de ideias dançando em perfeita harmonia.</p>
+      <p>A Bella Cosméticos é imensamente grata por receber você aqui na nossa loja. Sua visita é o nosso maior presente: cada cliente que passa por aqui faz parte da nossa história. Fique à vontade, explore, encante-se e encontre o presente perfeito para quem você ama.</p>
+      <a href="#loja" id="open-store" class="cta-button" role="button">My Story <i class="clover"></i></a>
+    </div>
+  </div>
+</section>
+ 
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> </span><span>BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> </span></div></div>
+ 
+<!-- Section 3: Gallery -->
+<section class="section-3">
+  <div class="container">
+    <h1>Love Letters in Code</h1>
+    <div class="gallery-wrap">
+      <div class="item item-1"><div class="item-content"><h3 class="item-title">AI-Powered Chatbot</h3><p class="item-description">Intelligent conversational agent using NLP</p></div></div>
+      <div class="item item-2"><div class="item-content"><h3 class="item-title">E-Commerce Platform</h3><p class="item-description">Full-stack marketplace with real-time updates</p></div></div>
+      <div class="item item-3"><div class="item-content"><h3 class="item-title">Data Visualization Dashboard</h3><p class="item-description">Interactive analytics with D3.js</p></div></div>
+      <div class="item item-4"><div class="item-content"><h3 class="item-title">Social Media App</h3><p class="item-description">Connect and share with real-time feeds</p></div></div>
+      <div class="item item-5"><div class="item-content"><h3 class="item-title">Machine Learning Model</h3><p class="item-description">Predictive analytics for business insights</p></div></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Section 4: Globe -->
+<section class="section-4">
+  <div class="location-container">
+    <div class="globe-section">
+      <div class="page">
+        <div class="title">✨ explore connections across the universe ✨</div>
+        <div class="globe-wrapper">
+          <canvas id="globe-3d"></canvas>
+          <canvas id="globe-2d-overlay"></canvas>
+          <div id="globe-popup-overlay"><div class="globe-popup"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="location-content">
+      <h2>Where Hearts Meet Code</h2>
+      <p>In this vast digital universe, every connection is a constellation waiting to be discovered. Click the globe and let our paths intertwine across the stars of possibility.</p>
+      <p>Whether you're seeking a collaborator who codes with passion, or simply a kindred spirit who sees poetry in Python, my inbox awaits your message like a love letter yet to be written.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- Section 5: Hearts -->
+<section class="section-5">
+  <div class="hearts-background">
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div>
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div>
+  </div>
+  <div class="contact-container">
+    <div class="romantic-footer"><div class="footer-divider"></div></div>
+  </div>
+</section>
+ 
+<!-- Section 6: Infinite gallery (linhas geradas pelo JS no final) -->
+<section class="section-6">
+  <div class="wrapper-images" id="wrapper-images"></div>
+</section>
+ 
+<div class="marquee alt" aria-hidden="true"><div class="marquee-track"><span>BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> </span><span>BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> BELLA COSMÉTICOS <i class="clover"></i> PRESENTEIE O SEU AMOR <i class="clover"></i> BELEZA QUE ENCANTA <i class="clover"></i> </span></div></div>
+ 
+<!-- Section 8: Meet my favs -->
+<section class="section-8">
+  <span>meet my</span>
+  <h2>Fav's</h2>
+  <p>These amazing people inspire me every day with their creativity, passion, and dedication to the craft of code.</p>
+  <span class="bg-watermark">friends</span>
+  <div class="cards">
+    <div class="card">
+      <img src="https://ik.imagekit.io/gopichakradhar/assets/left.jfif" alt="Bae Suzy">
+      <div class="card-content">
+        <h3>Bae Suzy</h3><p>South Korean singer</p>
+        <ul>
+          <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+          <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://ik.imagekit.io/gopichakradhar/assets/middle.jfif" alt="Prabhas">
+      <div class="card-content">
+        <h3>PRABHAS</h3><p>TFI HEROO</p>
+        <ul>
+          <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+          <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <img src="https://ik.imagekit.io/gopichakradhar/assets/right.jfif" alt="Moon Ga-young">
+      <div class="card-content">
+        <h3>Moon Ga-young</h3><p>South Korean actress</p>
+        <ul>
+          <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+          <li><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Section 7: Love Yourself -->
+<section class="section-7">
+  <div class="love-hero-container">
+    <h1 class="love-title">Love Yourself</h1>
+    <div class="love-hero-images">
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+      <div class="love-hero-image"></div><div class="love-hero-image"></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- Loja virtual: vitrine -->
+<div id="loja" class="store" aria-hidden="true" role="dialog" aria-label="Vitrine Bella Cosméticos">
+  <header class="store-header">
+    <button class="store-back" type="button">← Voltar</button>
+    <h2 class="store-title">BELLA COSMÉTICOS</h2>
+    <nav class="store-nav" aria-label="Seções da loja">
+      <button class="store-tab active" data-view="vitrine" type="button"><i class="fa-solid fa-store"></i><span>Vitrine</span></button>
+      <button class="store-tab" data-view="promocoes" type="button"><i class="fa-solid fa-tags"></i><span>Promoções</span></button>
+      <button class="store-tab" data-view="atendente" type="button"><i class="fa-solid fa-headset"></i><span>Atendente 24h</span></button>
+    </nav>
+  </header>
+ 
+  <section class="store-view active" id="view-vitrine">
+    <div class="store-intro"><h3>Nossa Vitrine</h3><p>Escolha o presente perfeito para quem você ama.</p></div>
+    <div class="store-grid" id="grid-vitrine"></div>
+  </section>
+ 
+  <section class="store-view" id="view-promocoes">
+    <div class="store-intro"><h3>Promoções do Dia</h3><p>Ofertas especiais, só enquanto durarem os estoques.</p></div>
+    <div class="store-grid" id="grid-promocoes"></div>
+  </section>
+ 
+  <section class="store-view" id="view-atendente">
+    <div class="chat-wrap">
+      <div class="chat">
+        <div class="chat-head">
+          <i class="fa-solid fa-robot"></i>
+          <div><strong>Atendente Virtual</strong><small>Online 24 horas</small></div>
+          <span class="chat-dot"></span>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <div class="chat-quick" id="chat-quick">
+          <button type="button" data-q="Quero fazer um pedido">Fazer pedido</button>
+          <button type="button" data-q="Quais as promoções?">Ver promoções</button>
+          <button type="button" data-q="Preços de todos os produtos">Preços dos produtos</button>
+          <button type="button" data-q="Qual o Instagram da loja?">Instagram da loja</button>
+        </div>
+        <form class="chat-form" id="chat-form" autocomplete="off">
+          <input id="chat-input" type="text" placeholder="Digite sua mensagem..." maxlength="300" aria-label="Mensagem">
+          <button type="submit" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+ 
+<!-- Transição de tela cheia -->
+<div class="transition" id="transition" aria-hidden="true">
+  <div class="tp tp1"></div><div class="tp tp2"></div><div class="tp tp3"></div>
+  <div class="t-logo">BELLA COSMÉTICOS <i class="clover"></i></div>
+</div>
+ 
+<!-- Shaders do globo -->
+<script type="x-shader/x-fragment" id="fragment-shader-map">
+  uniform sampler2D u_map_tex;
+  varying float vOpacity;
+  varying vec2 vUv;
+  void main() {
+      vec3 color = texture2D(u_map_tex, vUv).rgb;
+      color -= .2 * length(gl_PointCoord.xy - vec2(.5));
+      float dot = 1. - smoothstep(.38, .4, length(gl_PointCoord.xy - vec2(.5)));
+      if (dot < 0.5) discard;
+      gl_FragColor = vec4(color, dot * vOpacity);
+  }
+</script>
+<script type="x-shader/x-vertex" id="vertex-shader-map">
+  uniform sampler2D u_map_tex;
+  uniform float u_dot_size;
+  uniform float u_time_since_click;
+  uniform vec3 u_pointer;
+  #define PI 3.14159265359
+  varying float vOpacity;
+  varying vec2 vUv;
+  void main() {
+      vUv = uv;
+      float visibility = step(.2, texture2D(u_map_tex, uv).r);
+      gl_PointSize = visibility * u_dot_size;
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+      vOpacity = (1. / length(mvPosition.xyz) - .7);
+      vOpacity = clamp(vOpacity, .03, 1.);
+      float t = u_time_since_click - .1;
+      t = max(0., t);
+      float max_amp = .15;
+      float dist = 1. - .5 * length(position - u_pointer);
+      float damping = 1. / (1. + 20. * t);
+      float delta = max_amp * damping * sin(5. * t * (1. + 2. * dist) - PI);
+      delta *= 1. - smoothstep(.8, 1., dist);
+      vec3 pos = position;
+      pos *= (1. + delta);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.);
+  }
+</script>
+ 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+ 
+<script>
+// Animação de entrada ao rolar a página
+(function () {
+  var groups = [
+    ['.about-image', 0], ['.about-content h2', 0.1], ['.about-content p', 0.25],
+    ['.section-3 h1', 0], ['.gallery-wrap', 0.2],
+    ['.globe-wrapper', 0], ['.location-content h2', 0.1], ['.location-content p', 0.25],
+    ['.section-8 > span:first-child', 0], ['.section-8 h2', 0.1], ['.section-8 > p', 0.2], ['.section-8 .card', 0.2]
+  ];
+  var els = [];
+  groups.forEach(function (g) {
+    document.querySelectorAll(g[0]).forEach(function (el, i) {
+      el.classList.add('reveal');
+      el.style.transitionDelay = (g[1] + i * 0.15) + 's';
+      els.push(el);
+    });
+  });
+  if (!('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.15});
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+ 
+<script type="module">
+import * as THREE from "https://esm.sh/three@0.133.1/build/three.module";
+import {OrbitControls} from "https://esm.sh/three@0.133.1/examples/jsm/controls/OrbitControls";
+// Comunicação com o backend Python (reartor-ark.py)
+// Usa o mesmo host/porta de onde a página foi aberta (ex: http://192.168.x.x:8080)
+const API_BASE = window.location.origin;
+
+async function enviarPedido(p) {
+  const itensDetalhados = Array.isArray(p.itens) ? p.itens : [];
+  const itensTexto = itensDetalhados.map((i) => {
+    const qtd = Number(i.quantidade) > 0 ? Number(i.quantidade) : 1;
+    const nome = i.produto || i.nome || "Item";
+    const preco = i.preco != null ? Number(i.preco) : 0;
+    const totalItem = qtd * preco;
+    return totalItem
+      ? `${qtd}x ${nome} — R$ ${totalItem.toFixed(2).replace(".", ",")}`
+      : `${qtd}x ${nome}`;
+  });
+  const total = itensDetalhados.reduce((s, i) => {
+    const qtd = Number(i.quantidade) > 0 ? Number(i.quantidade) : 1;
+    return s + qtd * (Number(i.preco) || 0);
+  }, 0);
+
+  // Histórico da conversa do chat (variável do atendente)
+  const historicoFormatado = (typeof historico !== "undefined" ? historico : []).map((m) => ({
+    role: m.role === "assistant" || m.role === "bot" ? "bot" : "user",
+    text: m.content || m.text || "",
+  }));
+
+  const payload = {
+    // Campos básicos que o backend sempre salva
+    itens: itensTexto,
+    historico: historicoFormatado,
+    observacao: p.observacoes || "",
+    // Campos extras do fluxo de pedido da Bella
+    cliente: p.cliente || "",
+    telefone: p.telefone || "",
+    entrega: p.entrega || null,
+    pagamento: p.pagamento || "",
+    itensDetalhados,
+    total: Math.round(total * 100) / 100,
+    resumoConversa: p.resumoConversa || "",
+  };
+
+  const res = await fetch(API_BASE + "/api/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const data = await res.json();
+  if (!data.ok) throw new Error(data.error || "Falha ao enviar pedido");
+  return data; // { ok: true, id: N }
+}
+/* ============================================
+   GALERIA: pré-carregamento + Section 6
+   ============================================ */
+const BASE = "https://ik.imagekit.io/gopichakradhar/songa/";
+const TOTAL = 42;
+const songa = Array.from({length: TOTAL}, (_, i) => `${BASE}${i + 1}.png`);
+songa.forEach(url => { const img = new Image(); img.src = url; });
+ 
+const extras = [
+  "https://i.scdn.co/image/ab67706f00000002b43eac9f01f8b865662b5c29",
+  "https://i.scdn.co/image/ab67706f000000029385ce8e365c6b8ba3f70d4b",
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd6SzQFYpzLRahb-WpPIRduJJyqsaKO2OgmIvLcTdYYQazVQ3lfSQStSaVE7wZ9qL9fAo&usqp=CAU"
+];
+const rows = [songa.slice(0, 15), songa.slice(15, 30), [...songa.slice(30), ...extras]];
+const wrapperImages = document.getElementById("wrapper-images");
+rows.forEach(urls => {
+  const row = document.createElement("div");
+  row.className = "images-line";
+  row.innerHTML = urls.map(u =>
+    `<div class="line" style="background-image:url('${u}')"><div class="img" style="background-image:url('${u}')"></div></div>`
+  ).join("");
+  wrapperImages.appendChild(row);
+});
+ 
+/* ============================================
+   SECTION 1: FLUID REVEAL
+   ============================================ */
+class FluidReveal {
+  constructor() {
+    this.frame = document.querySelector('.image-frame');
+    this.blob = document.querySelector('.blob');
+    this.topImage = document.querySelector('.image-top');
+    // Tamanho do "buraco" revelador: menor em celulares
+    this.size = window.innerWidth < 600 ? 200 : 280;
+    this.blob.style.width = this.blob.style.height = `${this.size}px`;
+    this.topImage.style.webkitMaskSize = this.topImage.style.maskSize = `${this.size}px ${this.size}px`;
+    this.mouse = { x: 0, y: 0 };
+    this.current = { x: 0, y: 0 };
+    this.ease = 0.12;
+    this.time = 0;
+    this.morphSpeed = 0.02;
+    this.canvas = document.createElement('canvas');
+    this.canvas.width = this.size;
+    this.canvas.height = this.size;
+    this.ctx = this.canvas.getContext('2d');
+    this.isHovering = false;
+    this.init();
+  }
+  init() {
+    this.frame.addEventListener('mouseenter', () => { this.isHovering = true; this.blob.classList.add('active'); });
+    this.frame.addEventListener('mouseleave', () => { this.isHovering = false; this.blob.classList.remove('active'); });
+    this.frame.addEventListener('mousemove', (e) => {
+      const rect = this.frame.getBoundingClientRect();
+      this.mouse.x = e.clientX - rect.left;
+      this.mouse.y = e.clientY - rect.top;
+    });
+    // Suporte a toque (celular/tablet)
+    const touchPos = (e) => {
+      const t = e.touches[0];
+      if (!t) return;
+      const rect = this.frame.getBoundingClientRect();
+      this.mouse.x = t.clientX - rect.left;
+      this.mouse.y = t.clientY - rect.top;
+      if (!this.isHovering) { this.current.x = this.mouse.x; this.current.y = this.mouse.y; }
+      this.isHovering = true;
+      this.blob.classList.add('active');
+    };
+    const touchEnd = () => { this.isHovering = false; this.blob.classList.remove('active'); };
+    this.frame.addEventListener('touchstart', touchPos, {passive: true});
+    this.frame.addEventListener('touchmove', touchPos, {passive: true});
+    this.frame.addEventListener('touchend', touchEnd);
+    this.frame.addEventListener('touchcancel', touchEnd);
+    this.updateMask(); // estado inicial: imagem de baixo visível, revelação só ao passar o mouse/dedo
+    this.animate();
+  }
+  // Desenha um blob orgânico no canvas e usa como máscara
+  updateMask() {
+    const w = this.size, h = this.size;
+    this.ctx.clearRect(0, 0, w, h);
+    this.ctx.fillStyle = 'black';
+    this.ctx.beginPath();
+    const cx = w / 2, cy = h / 2, baseRadius = w / 3;
+    for (let a = 0; a <= Math.PI * 2; a += 0.1) {
+      const r = baseRadius
+        + Math.sin(a * 3 + this.time) * 15
+        + Math.cos(a * 5 - this.time * 0.7) * 10
+        + Math.sin(a * 7 + this.time * 1.3) * 8;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      a === 0 ? this.ctx.moveTo(x, y) : this.ctx.lineTo(x, y);
+    }
+    this.ctx.closePath();
+    this.ctx.fill();
+    document.documentElement.style.setProperty('--mask-image', `url(${this.canvas.toDataURL()})`);
+  }
+  animate() {
+    this.time += this.morphSpeed;
+    this.current.x += (this.mouse.x - this.current.x) * this.ease;
+    this.current.y += (this.mouse.y - this.current.y) * this.ease;
+    // Só atualiza a máscara (custoso) enquanto o mouse está sobre a seção
+    if (this.isHovering) this.updateMask();
+    this.blob.style.left = `${this.current.x}px`;
+    this.blob.style.top = `${this.current.y}px`;
+    this.topImage.style.setProperty('--mask-x', `${this.current.x - this.size / 2}px`);
+    this.topImage.style.setProperty('--mask-y', `${this.current.y - this.size / 2}px`);
+    requestAnimationFrame(this.animate.bind(this));
+  }
+}
+new FluidReveal();
+ 
+/* ============================================
+   SECTION 4: GLOBO 3D
+   ============================================ */
+const containerEl = document.querySelector(".globe-wrapper");
+if (containerEl) {
+  const canvas3D = containerEl.querySelector("#globe-3d");
+  const canvas2D = containerEl.querySelector("#globe-2d-overlay");
+  const popupEl = containerEl.querySelector(".globe-popup");
+ 
+  let renderer, scene, camera, rayCaster, controls;
+  const overlayCtx = canvas2D.getContext("2d");
+  const coordinates2D = [0, 0];
+  let pointerPos, clock, mouse, pointer, globe, globeMesh;
+  let popupVisible, earthTexture, mapMaterial, popupOpenTl, popupCloseTl;
+  let dragged = false;
+ 
+  initScene();
+  window.addEventListener("resize", updateSize);
+ 
+  function initScene() {
+    renderer = new THREE.WebGLRenderer({canvas: canvas3D, alpha: true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x0a0207, 0);
+ 
+    scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x1f0412, 1, 3);
+    camera = new THREE.OrthographicCamera(-1.1, 1.1, 1.1, -1.1, 0, 3);
+    camera.position.z = 1.1;
+ 
+    rayCaster = new THREE.Raycaster();
+    rayCaster.far = 1.15;
+    mouse = new THREE.Vector2(-1, -1);
+    clock = new THREE.Clock();
+ 
+    createOrbitControls();
+    popupVisible = false;
+ 
+    new THREE.TextureLoader().load("https://ksenia-k.com/img/earth-map-colored.png", (mapTex) => {
+      earthTexture = mapTex;
+      earthTexture.repeat.set(1, 1);
+      createGlobe();
+      createPointer();
+      createPopupTimelines();
+      addCanvasEvents();
+      updateSize();
+      render();
+    });
+  }
+ 
+  function createOrbitControls() {
+    controls = new OrbitControls(camera, canvas3D);
+    controls.enablePan = false;
+    controls.enableZoom = false;
+    controls.enableDamping = true;
+    controls.minPolarAngle = .4 * Math.PI;
+    controls.maxPolarAngle = .4 * Math.PI;
+    controls.autoRotate = true;
+    canvas3D.style.touchAction = 'pan-y'; // permite rolar a página com o dedo sobre o globo
+ 
+    let timestamp;
+    controls.addEventListener("start", () => { timestamp = Date.now(); });
+    controls.addEventListener("end", () => { dragged = (Date.now() - timestamp) > 600; });
+  }
+ 
+  function createGlobe() {
+    const globeGeometry = new THREE.IcosahedronGeometry(1, 22);
+    mapMaterial = new THREE.ShaderMaterial({
+      vertexShader: document.getElementById("vertex-shader-map").textContent,
+      fragmentShader: document.getElementById("fragment-shader-map").textContent,
+      uniforms: {
+        u_map_tex: {type: "t", value: earthTexture},
+        u_dot_size: {type: "f", value: 0},
+        u_pointer: {type: "v3", value: new THREE.Vector3(.0, .0, 1.)},
+        u_time_since_click: {value: 0},
+      },
+      alphaTest: false,
+      transparent: true
+    });
+    globe = new THREE.Points(globeGeometry, mapMaterial);
+    scene.add(globe);
+ 
+    globeMesh = new THREE.Mesh(globeGeometry, new THREE.MeshBasicMaterial({
+      color: 0x7A0020, transparent: true, opacity: .15
+    }));
+    scene.add(globeMesh);
+  }
+ 
+  function createPointer() {
+    const geometry = new THREE.SphereGeometry(.04, 16, 16);
+    const material = new THREE.MeshBasicMaterial({color: 0xFFD000, transparent: true, opacity: 0});
+    pointer = new THREE.Mesh(geometry, material);
+    scene.add(pointer);
+  }
+ 
+  function updateOverlayGraphic() {
+    const activePointPosition = pointer.position.clone();
+    activePointPosition.applyMatrix4(globe.matrixWorld);
+    const projected = activePointPosition.clone();
+    projected.project(camera);
+    coordinates2D[0] = (projected.x + 1) * containerEl.offsetWidth * .5;
+    coordinates2D[1] = (1 - projected.y) * containerEl.offsetHeight * .5;
+ 
+    activePointPosition.applyMatrix4(controls.object.matrixWorldInverse);
+ 
+    if (activePointPosition.z > -1) {
+      if (popupVisible === false) {
+        popupVisible = true;
+        showPopupAnimation(false);
+      }
+      let popupX = coordinates2D[0];
+      popupX -= (projected.x * containerEl.offsetWidth * .3);
+      let popupY = coordinates2D[1];
+      const upDown = (projected.y > .6);
+      popupY += (upDown ? 20 : -20);
+ 
+      gsap.set(popupEl, {x: popupX, y: popupY, xPercent: -35, yPercent: upDown ? 0 : -100});
+ 
+      popupY += (upDown ? -5 : 5);
+      const curveMidX = popupX + projected.x * 100;
+      const curveMidY = popupY + (upDown ? -.5 : .1) * coordinates2D[1];
+      drawPopupConnector(coordinates2D[0], coordinates2D[1], curveMidX, curveMidY, popupX, popupY);
+    } else {
+      if (popupVisible) {
+        popupOpenTl.pause(0);
+        popupCloseTl.play(0);
+      }
+      popupVisible = false;
+    }
+  }
+ 
+  function addCanvasEvents() {
+    containerEl.addEventListener("mousemove", (e) => updateMousePosition(e.clientX, e.clientY));
+ 
+    containerEl.addEventListener("click", (e) => {
+      if (!dragged) {
+        updateMousePosition(e.clientX, e.clientY);
+        const res = checkIntersects();
+        if (res.length) {
+          pointerPos = res[0].face.normal.clone();
+          pointer.position.set(res[0].face.normal.x, res[0].face.normal.y, res[0].face.normal.z);
+          mapMaterial.uniforms.u_pointer.value = res[0].face.normal;
+          popupEl.innerHTML = cartesianToLatLong();
+          showPopupAnimation(true);
+          clock.start();
+        }
+      }
+    });
+ 
+    // Usa getBoundingClientRect para posição correta mesmo após rolar a página
+    function updateMousePosition(eX, eY) {
+      const rect = containerEl.getBoundingClientRect();
+      mouse.x = (eX - rect.left) / rect.width * 2 - 1;
+      mouse.y = -((eY - rect.top) / rect.height) * 2 + 1;
+    }
+  }
+ 
+  function checkIntersects() {
+    rayCaster.setFromCamera(mouse, camera);
+    const intersects = rayCaster.intersectObject(globeMesh);
+    document.body.style.cursor = intersects.length ? "pointer" : "auto";
+    return intersects;
+  }
+ 
+  function render() {
+    mapMaterial.uniforms.u_time_since_click.value = clock.getElapsedTime();
+    checkIntersects();
+    if (pointer) updateOverlayGraphic();
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+  }
+ 
+  function updateSize() {
+    const w = containerEl.offsetWidth, h = containerEl.offsetHeight;
+    renderer.setSize(w, h);
+    canvas2D.width = w;
+    canvas2D.height = h;
+    mapMaterial.uniforms.u_dot_size.value = .04 * Math.min(w, h);
+  }
+ 
+  function cartesianToLatLong() {
+    const pos = pointer.position;
+    const lat = 90 - Math.acos(pos.y) * 180 / Math.PI;
+    const lng = (270 + Math.atan2(pos.x, pos.z) * 180 / Math.PI) % 360 - 180;
+    return formatCoordinate(lat, 'N', 'S') + ",&nbsp;" + formatCoordinate(lng, 'E', 'W');
+  }
+ 
+  function formatCoordinate(c, pos, neg) {
+    return `${Math.abs(c).toFixed(4)}°&nbsp;${c >= 0 ? pos : neg}`;
+  }
+ 
+  function createPopupTimelines() {
+    popupOpenTl = gsap.timeline({paused: true})
+      .to(pointer.material, {duration: .2, opacity: 1}, 0)
+      .fromTo(canvas2D, {opacity: 0}, {duration: .3, opacity: 1}, .15)
+      .fromTo(popupEl,
+        {opacity: 0, scale: .9, transformOrigin: "center bottom"},
+        {duration: .1, opacity: 1, scale: 1}, .25);
+ 
+    popupCloseTl = gsap.timeline({paused: true})
+      .to(pointer.material, {duration: .3, opacity: .2}, 0)
+      .to(canvas2D, {duration: .3, opacity: 0}, 0)
+      .to(popupEl, {duration: 0.3, opacity: 0, scale: 0.9, transformOrigin: "center bottom"}, 0);
+  }
+ 
+  function showPopupAnimation(lifted) {
+    if (lifted) {
+      const lifted3 = pointer.position.clone().multiplyScalar(1.3);
+      gsap.from(pointer.position, {
+        duration: .25, x: lifted3.x, y: lifted3.y, z: lifted3.z, ease: "power3.out"
+      });
+    }
+    popupCloseTl.pause(0);
+    popupOpenTl.play(0);
+  }
+ 
+  function drawPopupConnector(sx, sy, mx, my, ex, ey) {
+    overlayCtx.strokeStyle = "#FFD000";
+    overlayCtx.lineWidth = 2;
+    overlayCtx.lineCap = "round";
+    overlayCtx.clearRect(0, 0, containerEl.offsetWidth, containerEl.offsetHeight);
+    overlayCtx.beginPath();
+    overlayCtx.moveTo(sx, sy);
+    overlayCtx.quadraticCurveTo(mx, my, ex, ey);
+    overlayCtx.stroke();
+  }
+}
+ 
+/* ============================================
+   SECTION 7: LOVE YOURSELF (rastro de corações)
+   ============================================ */
+function playLoveAnimation(img) {
+  const tl = gsap.timeline();
+  tl.from(img, {scale: 0.8, duration: 2}, "<")
+    .to(img, {
+      y: "120vh",
+      rotation: "random([360, -360])",
+      ease: "back.in(.4)",
+      duration: 1,
+      filter: "blur(5px)"
+    }, 0);
+}
+ 
+if (typeof gsap !== 'undefined') {
+  const loveImages = gsap.utils.toArray(".love-hero-image");
+  const gap = 150;
+  let index = 0;
+  const wrapper = gsap.utils.wrap(0, loveImages.length);
+  gsap.defaults({duration: 1});
+ 
+  let mousePos = {x: 0, y: 0};
+  let lastMousePos = {x: 0, y: 0};
+  let isInSection7 = false;
+  const section7 = document.querySelector('.section-7');
+ 
+  if (section7) {
+    section7.addEventListener("mouseenter", () => { isInSection7 = true; });
+    section7.addEventListener("mouseleave", () => { isInSection7 = false; });
+    section7.addEventListener("mousemove", (e) => { mousePos = {x: e.clientX, y: e.clientY}; });
+    section7.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 0) mousePos = {x: e.touches[0].clientX, y: e.touches[0].clientY};
+    });
+  }
+ 
+  gsap.ticker.add(() => {
+    if (!isInSection7) return;
+    const travel = Math.hypot(lastMousePos.x - mousePos.x, lastMousePos.y - mousePos.y);
+    if (travel > gap) {
+      animateLoveImage();
+      lastMousePos = mousePos;
+    }
+  });
+ 
+  function animateLoveImage() {
+    const img = loveImages[wrapper(index)];
+    gsap.killTweensOf(img);
+    gsap.set(img, {clearProps: "all"});
+    gsap.set(img, {opacity: 1, left: mousePos.x, top: mousePos.y, xPercent: -50, yPercent: -50});
+    playLoveAnimation(img);
+    index++;
+  }
+}
+ 
+/* ============================================
+   LOJA VIRTUAL: vitrine + transição de 2,5s
+   ============================================ */
+// EDITE AQUI: seus produtos.
+// preco = preço normal | promo = preço promocional (use null se NÃO estiver em promoção) | imagem = caminho/URL da foto
+// A vitrine, a aba Promoções e o atendente virtual leem esta mesma lista automaticamente.
+const PRODUTOS = [
+  {nome: "Perfume Kiss Blush Princess",    preco: 59.90, promo: 35.00, imagem: "https://i.ibb.co/zVVCLrFR/Whats-App-Image-2026-11-18-at-10-16-10.jpg"},
+  {nome: "Creme de Pentear SE CURVE 500g", preco: 62.90, promo: null,  imagem: "https://i.ibb.co/fG8TDFz3/Whats-App-Image-2026-11-18-at-10-16-06.jpg"}
+  // Para adicionar mais, copie uma linha acima (com vírgula no fim da anterior) e preencha:
+  // {nome: "Nome do produto", preco: 0.00, promo: null, imagem: ""}
+];
+ 
+// Informações da loja para o atendente (preencha o que quiser que ele responda)
+const LOJA_INFO = {horario: "", entrega: "", pagamento: ""};
+ 
+// IA do atendente (opcional). Vazio = atendente local, que já responde sobre promoções, preços e produtos.
+// Para usar IA, coloque aqui o endereço do SEU proxy da Pollinations (a chave secreta fica no proxy, nunca aqui).
+const CHATBOT_IA = {endpoint: "", model: "openai/gpt-5.4-nano"};
+ 
+const brl = (n) => n.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const emPromocao = () => PRODUTOS.filter(p => p.promo != null);
+ 
+function cardHTML(p, i) {
+  const off = p.promo != null ? Math.round((1 - p.promo / p.preco) * 100) : 0;
+  const img = p.imagem
+    ? `<img src="${p.imagem}" alt="${p.nome}" loading="lazy">`
+    : `<span class="p-heart clover"></span><span>Imagem em breve</span>`;
+  const preco = p.promo != null
+    ? `<span class="p-old">${brl(p.preco)}</span><span class="p-price">${brl(p.promo)}</span>`
+    : `<span class="p-price">${brl(p.preco)}</span>`;
+  return `
+  <article class="product" style="--i:${i}">
+    <div class="p-img${p.imagem ? '' : ' ph'}">${img}${off ? `<span class="p-badge">-${off}%</span>` : ''}</div>
+    <div class="p-info"><h4>${p.nome}</h4><div class="p-prices">${preco}</div></div>
+  </article>`;
+}
+function renderGrids() {
+  document.getElementById('grid-vitrine').innerHTML = PRODUTOS.map(cardHTML).join('');
+  const promos = emPromocao();
+  document.getElementById('grid-promocoes').innerHTML = promos.length
+    ? promos.map(cardHTML).join('')
+    : '<p class="store-empty">Nenhuma promoção hoje. Volte amanhã!</p>';
+}
+ 
+const storeEl = document.getElementById('loja');
+const transEl = document.getElementById('transition');
+renderGrids();
+ 
+/* ---------- Abas da loja ---------- */
+const tabs = storeEl.querySelectorAll('.store-tab');
+function switchView(name, fresh) {
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.view === name));
+  storeEl.querySelectorAll('.store-view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  storeEl.style.setProperty('--base', fresh ? '1.4s' : '0.05s');
+  if (name !== 'atendente') renderGrids();
+  storeEl.scrollTop = 0;
+}
+tabs.forEach(t => t.addEventListener('click', () => switchView(t.dataset.view)));
+ 
+/* ---------- Abrir / voltar com a transição de 2,5s ---------- */
+let storeBusy = false;
+ 
+function showStore() {
+  switchView('vitrine', true);
+  storeEl.classList.add('open');
+  storeEl.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('store-open');
+  document.body.style.overflow = 'hidden';
+}
+function hideStore() {
+  storeEl.classList.remove('open');
+  storeEl.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('store-open');
+  document.body.style.overflow = '';
+}
+ 
+// Mesma animação nos dois sentidos. Cobre a tela (0-1,0s), troca a tela por baixo (1,2s) e revela (1,4-2,5s)
+function runTransition(onMid) {
+  if (storeBusy) return;
+  storeBusy = true;
+  const panels = transEl.querySelectorAll('.tp');
+  const logo = transEl.querySelector('.t-logo');
+  transEl.style.visibility = 'visible';
+  gsap.set(panels, {xPercent: -101});
+  gsap.set(logo, {opacity: 0, y: 20});
+  gsap.timeline({onComplete: () => { transEl.style.visibility = 'hidden'; storeBusy = false; }})
+    .to(panels, {xPercent: 0, duration: 0.7, ease: 'power3.inOut', stagger: 0.15}, 0)
+    .to(logo, {opacity: 1, y: 0, duration: 0.4, ease: 'power2.out'}, 0.8)
+    .add(onMid, 1.2)
+    .to(logo, {opacity: 0, y: -20, duration: 0.3}, 1.3)
+    .to(panels, {xPercent: 101, duration: 0.8, ease: 'power3.inOut', stagger: {each: 0.15, from: 'end'}}, 1.4);
+}
+const openStore = () => { if (!storeEl.classList.contains('open')) runTransition(showStore); };
+const closeStore = () => { if (storeEl.classList.contains('open')) runTransition(hideStore); };
+ 
+document.getElementById('open-store').addEventListener('click', (e) => { e.preventDefault(); openStore(); });
+storeEl.querySelector('.store-back').addEventListener('click', closeStore);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeStore(); });
+ 
+/* ---------- Atendente virtual ---------- */
+const chatLog = document.getElementById('chat-log');
+const chatForm = document.getElementById('chat-form');
+const chatInput = document.getElementById('chat-input');
+const instaLink = () => document.getElementById('insta-btn').href;
+const historico = [];
+let chatBusy = false;
+ 
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const linkify = (t) => esc(t).replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+ 
+function addMsg(who, text) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  if (who === 'bot') d.innerHTML = linkify(text); else d.textContent = text;
+  chatLog.appendChild(d);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return d;
+}
+function addTyping() {
+  const d = document.createElement('div');
+  d.className = 'msg bot typing';
+  d.innerHTML = '<span></span><span></span><span></span>';
+  chatLog.appendChild(d);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return d;
+}
+ 
+function listaPromocoes() {
+  const l = emPromocao();
+  if (!l.length) return 'No momento não temos produtos em promoção.';
+  return 'Produtos em promoção:\n' + l.map((p, i) => `${i + 1}. ${p.nome} - de ${brl(p.preco)} por ${brl(p.promo)}`).join('\n');
+}
+function listaPrecos() {
+  return 'Preços de todos os produtos:\n' + PRODUTOS.map((p, i) =>
+    `${i + 1}. ${p.nome} - ${p.promo != null ? `${brl(p.promo)} (promoção, preço normal ${brl(p.preco)})` : brl(p.preco)}`).join('\n');
+}
+const semInfo = () => `Ainda não tenho essa informação cadastrada. Fale com a loja pelo Instagram: ${instaLink()}`;
+ 
+function respostaLocal(txt) {
+  const t = norm(txt);
+  if (/^(oi|ola|opa|bom dia|boa tarde|boa noite|e ai|eai)\b/.test(t))
+    return 'Olá! Eu sou a atendente virtual da Bella Cosméticos. Posso mostrar as promoções, os preços ou falar de um produto. O que você procura?';
+  if (/obrigad|valeu|agradec/.test(t)) return 'Por nada! A Bella Cosméticos agradece a sua visita. Volte sempre!';
+  if (/promo|desconto|oferta|barato/.test(t)) return listaPromocoes();
+  if (/instagram|insta|rede social|perfil/.test(t)) return `Siga a Bella Cosméticos no Instagram: ${instaLink()}`;
+  if (/horario|funcionamento|abre|fecha/.test(t)) return LOJA_INFO.horario || semInfo();
+  if (/entrega|frete|envio|enviam/.test(t)) return LOJA_INFO.entrega || semInfo();
+  if (/pagamento|pagar|pix|cartao|parcel/.test(t)) return LOJA_INFO.pagamento || semInfo();
+  if (/preco|valor|quanto|custa|tabela|lista|catalogo/.test(t)) return listaPrecos();
+  const achados = PRODUTOS.filter(p => norm(p.nome).split(/\s+/).some(w => w.length > 3 && t.includes(w)));
+  if (achados.length) return achados.map(p => `${p.nome}: ${p.promo != null ? `${brl(p.promo)} (em promoção, normal ${brl(p.preco)})` : brl(p.preco)}`).join('\n');
+  return 'Posso ajudar com promoções, preços e produtos da loja. Pergunte, por exemplo: "quais as promoções?" ou "quanto custa o perfume?".';
+}
+ 
+function promptSistema() {
+  return `Você é o atendente virtual da Bella Cosméticos, uma loja de cosméticos. Responda em português do Brasil, de forma simpática, curta e objetiva. Use SOMENTE as informações abaixo. Se não souber algo, diga que não tem a informação e sugira falar com a loja pelo Instagram (${instaLink()}). Quando pedirem as promoções, mostre a lista numerada. Quando pedirem preços, informe os preços abaixo.\n\n${listaPromocoes()}\n\n${listaPrecos()}`;
+}
+async function perguntarIA(msgs) {
+  const r = await fetch(CHATBOT_IA.endpoint, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({model: CHATBOT_IA.model, max_tokens: 400, messages: [{role: 'system', content: promptSistema()}, ...msgs]})
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const d = await r.json();
+  return d.choices && d.choices[0] && d.choices[0].message.content.trim();
+}
+
+
+let ped = null; // pedido em andamento (null = nenhum)
+
+const querPedido = (t) => /\b(pedido|pedir|comprar|encomend|fazer um pedido|quero (comprar|fazer|pedir))/.test(norm(t));
+const precoDe = (p) => (p.promo != null ? p.promo : p.preco);
+const cardapio = () => 'Produtos disponíveis:\n' + PRODUTOS.map((p, i) => `${i + 1}. ${p.nome} - ${brl(precoDe(p))}`).join('\n');
+const totalPedido = () => ped.itens.reduce((t, i) => t + i.quantidade * i.preco, 0);
+const listaPedido = () => ped.itens.map(i => `${i.quantidade}x ${i.produto} - ${brl(i.quantidade * i.preco)}`).join('\n');
+const guardar = (rotulo, valor) => ped.log.push(`${rotulo}: ${valor}`);
+
+function resumoFinal() {
+  const ent = ped.entrega.tipo === 'retirada' ? 'Retirada na loja' : `Entrega - ${ped.entrega.endereco}`;
+  return `Resumo do seu pedido:\n\nNome: ${ped.nome}\nWhatsApp: ${ped.telefone}\n\nProdutos:\n${listaPedido()}\nTotal: ${brl(totalPedido())}\n\n${ent}\nPagamento: ${ped.pagamento}` +
+    (ped.observacoes ? `\nObservações: ${ped.observacoes}` : '');
+}
+
+function adicionarItem(produto, qtd) {
+  qtd = Math.min(Math.max(qtd, 1), 20);
+  const nome = produto.nome, preco = precoDe(produto);
+  const ja = ped.itens.find(i => i.produto === nome);
+  if (ja) ja.quantidade = Math.min(ja.quantidade + qtd, 20);
+  else if (ped.itens.length < 50) ped.itens.push({produto: nome, quantidade: qtd, preco});
+  return `Adicionei: ${qtd}x ${nome}.\n\nSeu pedido até agora:\n${listaPedido()}\nTotal: ${brl(totalPedido())}\n\nDigite outro número para adicionar mais, ou "pronto" para continuar.`;
+}
+
+async function fluxoPedido(texto) {
+  const resp = texto.trim();
+  const t = norm(resp);
+
+  // Início
+  if (!ped) {
+    ped = {passo: 'nome', itens: [], log: []};
+    return 'Vamos fazer o seu pedido! Para cancelar a qualquer momento, digite "cancelar".\n\nPrimeiro, qual é o seu nome?';
+  }
+  if (/^(cancelar|cancela|desistir|sair)$/.test(t)) {
+    ped = null;
+    return 'Pedido cancelado. Quando quiser recomeçar, é só pedir.';
+  }
+
+  switch (ped.passo) {
+    case 'nome':
+      ped.nome = resp.slice(0, 80);
+      guardar('Nome', ped.nome);
+      ped.passo = 'telefone';
+      return `Prazer, ${ped.nome}! Qual é o seu WhatsApp com DDD?`;
+
+    case 'telefone':
+      if (resp.replace(/\D/g, '').length < 10) return 'Não consegui entender o número. Digite com DDD, por exemplo: (98) 99999-0000.';
+      ped.telefone = resp.slice(0, 30);
+      guardar('WhatsApp', ped.telefone);
+      ped.passo = 'itens';
+      return `${cardapio()}\n\nDigite o número do produto. Para mais de uma unidade, use "1 x2" (produto 1, duas unidades). Quando terminar, digite "pronto".`;
+
+    case 'itens': {
+      if (/^(pronto|fechar|finalizar|so isso|e so|so)$/.test(t)) {
+        if (!ped.itens.length) return `Você ainda não escolheu nenhum produto.\n\n${cardapio()}`;
+        guardar('Produtos', ped.itens.map(i => `${i.quantidade}x ${i.produto}`).join(', '));
+        ped.passo = 'entrega';
+        return 'Como prefere receber: entrega ou retirada na loja?';
+      }
+      // "1", "1 x2", "2*3"
+      const m = t.match(/^(\d+)(?:\s*(?:x|\*)\s*(\d+))?$/);
+      if (m) {
+        const prod = PRODUTOS[Number(m[1]) - 1];
+        if (!prod) return `Não encontrei esse número.\n\n${cardapio()}`;
+        return adicionarItem(prod, Number(m[2]) || 1);
+      }
+      // pelo nome do produto
+      const achado = PRODUTOS.find(p => norm(p.nome).split(/\s+/).some(w => w.length > 3 && t.includes(w)));
+      if (achado) {
+        const q = t.match(/x\s*(\d+)/) || t.match(/(\d+)\s*(unidades|unidade|und|un)\b/);
+        return adicionarItem(achado, q ? Number(q[1]) : 1);
+      }
+      return `Não entendi qual produto você quer.\n\n${cardapio()}\n\nDigite o número do produto ou "pronto".`;
+    }
+
+    case 'entrega':
+      if (/retir|buscar|loja/.test(t)) {
+        ped.entrega = {tipo: 'retirada'};
+        guardar('Recebimento', 'Retirada na loja');
+        ped.passo = 'pagamento';
+        return 'Qual a forma de pagamento? (Pix, cartão ou dinheiro)';
+      }
+      if (/entreg|casa|enviar|domicilio/.test(t)) {
+        ped.passo = 'endereco';
+        return 'Qual o endereço completo para entrega? (rua, número, bairro)';
+      }
+      return 'Responda "entrega" ou "retirada".';
+
+    case 'endereco':
+      ped.entrega = {tipo: 'entrega', endereco: resp.slice(0, 200)};
+      guardar('Recebimento', `Entrega - ${ped.entrega.endereco}`);
+      ped.passo = 'pagamento';
+      return 'Qual a forma de pagamento? (Pix, cartão ou dinheiro)';
+
+    case 'pagamento':
+      ped.pagamento = resp.slice(0, 60);
+      guardar('Pagamento', ped.pagamento);
+      ped.passo = 'obs';
+      return 'Quer deixar alguma observação? (ou digite "não")';
+
+    case 'obs':
+      ped.observacoes = /^(nao|n)$/.test(t) ? '' : resp.slice(0, 300);
+      if (ped.observacoes) guardar('Observações', ped.observacoes);
+      ped.passo = 'confirmar';
+      return `${resumoFinal()}\n\nEstá tudo certo? Responda "sim" para enviar ou "não" para cancelar.`;
+
+    case 'confirmar':
+      if (/^(nao|n|cancelar)$/.test(t)) { ped = null; return 'Tudo bem, pedido cancelado.'; }
+      if (!/^(sim|s|confirmo|confirmar|ok|pode)$/.test(t)) return 'Responda "sim" para enviar o pedido ou "não" para cancelar.';
+      try {
+        await enviarPedido({
+          cliente: ped.nome,
+          telefone: ped.telefone,
+          itens: ped.itens,
+          entrega: ped.entrega,
+          pagamento: ped.pagamento,
+          observacoes: ped.observacoes,
+          resumoConversa: ped.log.join('\n'),
+        });
+        const nome = ped.nome;
+        ped = null;
+        return `Pedido enviado, ${nome}! A Bella Cosméticos já recebeu e vai entrar em contato pelo WhatsApp para combinar os detalhes. Obrigada pela preferência!`;
+      } catch (e) {
+        console.error(e);
+        return `Não consegui enviar o pedido agora. Responda "sim" para tentar de novo ou fale com a loja pelo Instagram: ${instaLink()}`;
+      }
+  }
+  ped = null;
+  return 'Algo deu errado. Vamos recomeçar? Digite "quero fazer um pedido".';
+}
+ 
+async function enviar(texto) {
+  texto = texto.trim();
+  if (!texto || chatBusy) return;
+  chatBusy = true;
+  addMsg('user', texto);
+  historico.push({role: 'user', content: texto});
+  const typing = addTyping();
+  let resp = null;
+  if (ped || querPedido(texto)) {
+    await new Promise(r => setTimeout(r, 500));
+    resp = await fluxoPedido(texto);
+  } else {
+    if (CHATBOT_IA.endpoint) { try { resp = await perguntarIA(historico.slice(-10)); } catch (e) { resp = null; } }
+    if (!resp) { await new Promise(r => setTimeout(r, 700)); resp = respostaLocal(texto); }
+  }
+  typing.remove();
+  addMsg('bot', resp);
+  historico.push({role: 'assistant', content: resp});
+  chatBusy = false;
+}
+ 
+chatForm.addEventListener('submit', (e) => { e.preventDefault(); const v = chatInput.value; chatInput.value = ''; enviar(v); });
+document.getElementById('chat-quick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) enviar(b.dataset.q); });
+addMsg('bot', 'Olá! Eu sou a atendente virtual da Bella Cosméticos, disponível 24 horas. Posso te mostrar as promoções, os preços, tirar dúvidas sobre os produtos ou anotar o seu pedido. Como posso ajudar?');
+ 
+/* ============================================
+   GALERIA "Love Letters in Code": animação em toque
+   ============================================ */
+(function () {
+  const galleryEl = document.querySelector('.gallery-wrap');
+  if (!galleryEl) return;
+  const items = Array.from(galleryEl.querySelectorAll('.item'));
+  const touchMode = window.matchMedia('(hover: none), (max-width: 700px)').matches;
+  if (!touchMode) return; // no computador continua o efeito de hover
+ 
+  let idx = 0, userTouched = false, timer;
+  const setActive = (i) => items.forEach((o, k) => o.classList.toggle('active', k === i));
+  setActive(0);
+ 
+  // Toque: expande o painel escolhido
+  items.forEach((it, i) => it.addEventListener('click', () => {
+    userTouched = true;
+    clearInterval(timer);
+    idx = i;
+    setActive(i);
+  }));
+ 
+  // Enquanto ninguém toca, a animação roda sozinha quando a galeria está na tela
+  new IntersectionObserver(([entry]) => {
+    clearInterval(timer);
+    if (entry.isIntersecting && !userTouched) {
+      timer = setInterval(() => { idx = (idx + 1) % items.length; setActive(idx); }, 3500);
+    }
+  }, {threshold: 0.4}).observe(galleryEl);
+})();
+</script>
+</body>
+</html>
