@@ -105,12 +105,20 @@
     }
 
     .card {
-      width: calc(50% - 7.5px); /* duas colunas com o gap de 15px */
+      width: calc(50% - 7.5px);
       border: 1px solid #000000;
       padding: 22px;
       box-sizing: border-box;
       background-color: #ffffff;
       border-radius: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
     .card h3 {
@@ -174,29 +182,29 @@
   <div class="tela" id="telaProjetos">
     <div class="cards">
 
-      <div class="card">
-        <h3>Projeto 1</h3>
-        <p>Página feita com HTML e CSS.</p>
-        <span>HTML / CSS</span>
-      </div>
+      <a class="card" href="https://github.com/aziham/gcalc-web-edition" target="_blank">
+        <h3>Calculadora</h3>
+        <p>Calculadora funcional inspirada no Google Calculator.</p>
+        <span>HTML / CSS / JavaScript</span>
+      </a>
 
-      <div class="card">
-        <h3>Projeto 2</h3>
-        <p>Site com JavaScript básico.</p>
-        <span>JavaScript</span>
-      </div>
+      <a class="card" href="https://github.com/Kamoyaka/clock" target="_blank">
+        <h3>Relógio em Tempo Real</h3>
+        <p>Relógio digital que atualiza em tempo real.</p>
+        <span>HTML / CSS / JavaScript</span>
+      </a>
 
-      <div class="card">
-        <h3>Projeto 3</h3>
-        <p>Layout responsivo simples.</p>
-        <span>HTML / CSS</span>
-      </div>
+      <a class="card" href="https://github.com/arvinka23/Schachspiel" target="_blank">
+        <h3>Jogo de Xadrez</h3>
+        <p>Xadrez completo com todas as regras oficiais.</p>
+        <span>HTML / CSS / JavaScript</span>
+      </a>
 
-      <div class="card">
-        <h3>Projeto 4</h3>
-        <p>Formulário com validação.</p>
-        <span>JavaScript</span>
-      </div>
+      <a class="card" href="https://github.com/kyedavey/tic-tac-toe" target="_blank">
+        <h3>Jogo da Velha</h3>
+        <p>Jogo da velha clássico e simples.</p>
+        <span>HTML / CSS / JavaScript</span>
+      </a>
 
     </div>
     <button class="voltar" onclick="mostrarTela('inicio')">Voltar</button>
@@ -205,7 +213,6 @@
 </div>
 
 <script>
-  // Mostrar a tela escolhida
   function mostrarTela(nome) {
     document.getElementById('telaInicio').classList.remove('ativa');
     document.getElementById('telaSobre').classList.remove('ativa');
@@ -220,7 +227,6 @@
     }
   }
 
-  // Clicar na foto volta para o início
   document.getElementById('foto').onclick = function() {
     mostrarTela('inicio');
   };
